@@ -3,6 +3,7 @@
 
 Date			Version		Changes
 ------------------------------------------------	
+2026 12 29		1.0.7.5		updated duc to 1.2.0.5	
 2026 12 29		1.0.7.4		minor changes
 2026 02 09		1.0.7.3		renamed sequence to pattern
 2026 02 04		1.0.7.2		before renaming sequence to pattern

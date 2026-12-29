@@ -386,7 +386,6 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="Resources\Library\DailyUserControls.dll" />
-    <Resource Include="Resources\Library\DailyUserControls.xml" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.VisualBasic.targets" />
 </Project>
