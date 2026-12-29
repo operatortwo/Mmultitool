@@ -7,6 +7,7 @@ Public Class KeyCanvas
 
     Private Typeface As Typeface
     Private GlyphTypeface As GlyphTypeface
+    Private DpiSc As DpiScale
 
     Public Sub New()
         InitializeComponent()                       ' required for the designer
@@ -14,6 +15,7 @@ Public Class KeyCanvas
         Typeface = New Typeface(FontFamily, FontStyle, FontWeight, FontStretch)
         Typeface.TryGetGlyphTypeface(GlyphTypeface)
 
+        DpiSc = VisualTreeHelper.GetDpi(Me)
     End Sub
 
     Protected Overrides Sub OnRender(dc As DrawingContext)
@@ -110,8 +112,14 @@ Public Class KeyCanvas
             advanceWidths(i) = glyphTypeface.AdvanceWidths(glyphIndex) * emSize
         Next
 
-        Return New GlyphRun(glyphTypeface, 0, False, emSize, glyphIndices, baselineOrigin,
+        'Return New GlyphRun(glyphTypeface, 0, False, emSize, glyphIndices, baselineOrigin,
+        '    advanceWidths, Nothing, Nothing, Nothing, Nothing, Nothing, Nothing)
+        '
+        ' is obsolete: Use the PixelsPerDip override
+
+        Return New GlyphRun(glyphTypeface, 0, False, emSize, DpiSc.PixelsPerDip, glyphIndices, baselineOrigin,
             advanceWidths, Nothing, Nothing, Nothing, Nothing, Nothing, Nothing)
+
     End Function
 
     Private Sub UserControl_MouseMove(sender As Object, e As MouseEventArgs)

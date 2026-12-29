@@ -20,8 +20,8 @@
 
     Private Sub PlayPatternList()                      ' called from Timer TickCallback
         Dim CurrenTime As Long = PatternPlayerTime
-        For Each seq In PatternList
-            PlayThisSequence(seq, CurrenTime)
+        For Each pat In PatternList
+            PlayThisPattern(pat, CurrenTime)
         Next
         '--- remove ended sequences ---
         For i = PatternList.Count - 1 To 0 Step -1
@@ -32,49 +32,49 @@
         Next
     End Sub
 
-    Private Sub PlayThisSequence(seq As Pattern, CurrentTime As Long)
-        If seq Is Nothing Then Exit Sub
-        If seq.Ended = True Then Exit Sub
-        If CurrentTime < seq.StartTime Then Exit Sub
-        If seq.EventListPtr >= seq.EventList.Count Then Exit Sub
+    Private Sub PlayThisPattern(pat As Pattern, CurrentTime As Long)
+        If pat Is Nothing Then Exit Sub
+        If pat.Ended = True Then Exit Sub
+        If CurrentTime < pat.StartTime Then Exit Sub
+        If pat.EventListPtr >= pat.EventList.Count Then Exit Sub
 
         Dim tev As TrackEventX
-        tev = seq.EventList(seq.EventListPtr)
+        tev = pat.EventList(pat.EventListPtr)
 
-        While seq.StartTime + seq.StartOffset + tev.Time <= CurrentTime
+        While pat.StartTime + pat.StartOffset + tev.Time <= CurrentTime
 
-            If seq.ForceToChannel = False Then
-                PatternPlayer.PlayEvent(CurrentTime, seq.StartTime + seq.StartOffset + tev.Time, tev)
+            If pat.ForceToChannel = False Then
+                PatternPlayer.PlayEvent(CurrentTime, pat.StartTime + pat.StartOffset + tev.Time, tev)
             Else
-                PatternPlayer.PlayEvent(CurrentTime, seq.StartTime + seq.StartOffset + tev.Time, tev, seq.DestinationChannel)
+                PatternPlayer.PlayEvent(CurrentTime, pat.StartTime + pat.StartOffset + tev.Time, tev, pat.DestinationChannel)
             End If
 
-            MoveEventListPtr(seq)
-            If seq.EventListPtr >= seq.EventList.Count Then Exit While
-            tev = seq.EventList(seq.EventListPtr)
+            MoveEventListPtr(pat)
+            If pat.EventListPtr >= pat.EventList.Count Then Exit While
+            tev = pat.EventList(pat.EventListPtr)
         End While
 
     End Sub
 
-    Private Sub MoveEventListPtr(seq As Pattern)
-        seq.EventListPtr += 1
-        If seq.EventListPtr >= seq.EventList.Count Then
+    Private Sub MoveEventListPtr(pat As Pattern)
+        pat.EventListPtr += 1
+        If pat.EventListPtr >= pat.EventList.Count Then
             ' if do loop -> restart sequence
-            If seq.DoLoop = True Then
-                seq.StartOffset += seq.Length
-                seq.EventListPtr = 0
+            If pat.DoLoop = True Then
+                pat.StartOffset += pat.Length
+                pat.EventListPtr = 0
                 Exit Sub
                 ' if play multiple times
-            ElseIf seq.Duration > seq.Length Then
-                If (seq.StartOffset + seq.Length) < seq.Duration Then
-                    seq.StartOffset += seq.Length
-                    seq.EventListPtr = 0
+            ElseIf pat.Duration > pat.Length Then
+                If (pat.StartOffset + pat.Length) < pat.Duration Then
+                    pat.StartOffset += pat.Length
+                    pat.EventListPtr = 0
                 Else
-                    seq.Ended = True
+                    pat.Ended = True
                 End If
             Else
                 ' sequence is at the end
-                seq.Ended = True
+                pat.Ended = True
             End If
         End If
     End Sub
@@ -84,7 +84,7 @@
 #Region "Set and remove Pattern"
 
     ''' <summary>
-    ''' Start sequencer if necessary, and add Pattern to PatternList
+    ''' Start PatternPlayer if necessary, and add Pattern to PatternList
     ''' </summary>
     ''' <param name="pat">pattern to play</param>
     ''' <param name="DoLoop">repeat pattern at the end ?</param>
@@ -229,8 +229,7 @@
 #Region "Pattern Builder"
 
     Public Function PatternBuilder(count As Byte, dur As NoteDuration) As Pattern
-        Dim seq As New Pattern
-
+        Dim pat As New Pattern
 
         Dim time As UInteger
 
@@ -241,18 +240,53 @@
             tev.Data1 = 41                  ' note number
             tev.Data2 = 100                 ' velocity
             tev.Duration = dur
-            seq.EventList.Add(tev)
+            pat.EventList.Add(tev)
+
+            time += dur
+        Next
+
+        Return pat
+    End Function
+
+
+    Public Function PatternBuilder(notelist As Byte(), dur As NoteDuration) As Pattern
+        Dim pat As New Pattern
+
+        Dim time As UInteger
+
+        For Each note In notelist
+            Dim tev As New TrackEventX
+            tev.Time = time
+            tev.Status = &H90
+            tev.Data1 = note                ' note number
+            tev.Data2 = 100                 ' velocity
+            tev.Duration = dur
+            pat.EventList.Add(tev)
 
             time += dur
         Next
 
 
-        'seq.EventList
-
-
-        Return seq
+        Return pat
     End Function
 
+    Public Function ChordBuilder(notelist As Byte(), dur As NoteDuration) As Pattern
+        Dim pat As New Pattern
+
+        'Dim time As UInteger
+
+        For Each note In notelist
+            Dim tev As New TrackEventX
+            tev.Status = &H90
+            tev.Data1 = note
+            tev.Data2 = 100
+            tev.Duration = dur
+            pat.EventList.Add(tev)
+
+        Next
+
+        Return pat
+    End Function
 
 
 #End Region

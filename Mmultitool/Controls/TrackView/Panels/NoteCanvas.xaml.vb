@@ -188,7 +188,6 @@ Public Class NoteCanvas
     Private Sub UserControl_MouseMove(sender As Object, e As MouseEventArgs)
         Dim pt As Point = e.GetPosition(Me)
 
-
         TrackView = TrackPanel.TrackView                                ' shortcut
         Dim scb = TrackView.MasterHScroll
         Dim TickAtPtX As Integer = (scb.Value + pt.X) / ScaleX * TrackView.PixelToTicksFactor
@@ -222,6 +221,27 @@ Public Class NoteCanvas
                 TrackPanel.TrackView.lbl_MousePosition_NoteInfo.Content = trev.Time & " " & trev.Duration
             Else
                 TrackPanel.TrackView.lbl_MousePosition_NoteInfo.Content = ""
+            End If
+        End If
+
+    End Sub
+
+    Private Sub UserControl_MouseLeftButtonDown(sender As Object, e As MouseButtonEventArgs)
+        Dim pt As Point = e.GetPosition(Me)
+
+        TrackView = TrackPanel.TrackView                                ' shortcut
+        Dim scb = TrackView.MasterHScroll
+        Dim TickAtPtX As Integer = (scb.Value + pt.X) / ScaleX * TrackView.PixelToTicksFactor
+        Dim posx As String = TimeTo_MBT(TickAtPtX, TrackView.TPQ)
+
+        Dim kitem As KeyItem = TrackPanel.KeyPanel.GetKeyItem(CInt(pt.Y / ScaleY))
+
+        '--- try to track event ---
+        If kitem IsNot Nothing Then
+            Dim trev As TrackEventX
+            trev = TrackPanel.TrackData.FindNoteEvent(TickAtPtX, kitem.NoteNumber)
+            If trev IsNot Nothing Then
+                PlaySingleEvent(trev)
             End If
         End If
 

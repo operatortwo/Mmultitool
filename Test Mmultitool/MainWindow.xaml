@@ -146,10 +146,15 @@
                                 <Grid>
                                     <Button x:Name="BtnShowClipboard" Content="ShowClipboard" HorizontalAlignment="Left" Margin="86,79,0,0" VerticalAlignment="Top" Width="100"/>
                                     <Button x:Name="DbgPlayNote" Content="Play Note" HorizontalAlignment="Left" Margin="314,132,0,0" VerticalAlignment="Top"/>
-                                    <Button x:Name="BtnPatBuild1" Content="Seq Build" HorizontalAlignment="Left" Margin="504,190,0,0" VerticalAlignment="Top"/>
+                                    <Button x:Name="BtnPatBuild1" Content="Pat Build" HorizontalAlignment="Left" Margin="504,190,0,0" VerticalAlignment="Top" Width="65"/>
                                     <CheckBox x:Name="CbLogMidiOut" Content="Log MidiOut" HorizontalAlignment="Left" Margin="86,150,0,0" VerticalAlignment="Top"/>
                                     <Button x:Name="BtnClearMidiOutLog" Content="Clear MidiOutLog" HorizontalAlignment="Left" Margin="87,185,0,0" VerticalAlignment="Top"/>
                                     <Button x:Name="BtnShowMidiOutLog" Content="Show MidiOutLog" HorizontalAlignment="Left" Margin="86,249,0,0" VerticalAlignment="Top"/>
+                                    <Button x:Name="BtnPatBuild2" Content="Play Arp" HorizontalAlignment="Left" Margin="342,282,0,0" VerticalAlignment="Top" Width="65"/>
+                                    <Button x:Name="BtnPlayChord" Content="Play Chord" HorizontalAlignment="Left" Margin="342,231,0,0" VerticalAlignment="Top" Width="69" Height="22"/>
+                                    <duc:NumericUpDown x:Name="NudRootNote" Height="24" Margin="261,229,0,0" HorizontalAlignment="Left" Width="59" VerticalAlignment="Top" MaximumValue="127" Value="60"/>
+                                    <ComboBox x:Name="CmbChordType" HorizontalAlignment="Left" Margin="261,195,0,0" VerticalAlignment="Top" Width="120"/>
+                                    <CheckBox x:Name="CbReverseArp" Content="Reverse" HorizontalAlignment="Center" Margin="0,284,0,0" VerticalAlignment="Top"/>
                                 </Grid>
                             </TabItem>
                         </TabControl>

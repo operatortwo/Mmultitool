@@ -78,6 +78,11 @@ Class MainWindow
 
         '---
 
+        CmbChordType.ItemsSource = [Enum].GetValues(GetType(Chord))
+        CmbChordType.SelectedIndex = 0
+
+        'CmbChordType.ItemsSource = [Enum].GetValues(GetType(EffectStyle)).Cast(Of EffectStyle)()
+
     End Sub
 
     Private Sub Window_Closing(sender As Object, e As ComponentModel.CancelEventArgs)
@@ -612,18 +617,52 @@ Class MainWindow
 
     Private Sub BtnSeqBuild1_Click(sender As Object, e As RoutedEventArgs) Handles BtnPatBuild1.Click
 
-        Dim seq = PatternBuilder(4, NoteDuration.Sixteenth)
+        Dim pat = PatternBuilder(4, NoteDuration.Sixteenth)
 
-        seq.DestinationChannel = 9
-        seq.ForceToChannel = True
-        seq.Length = PlayerTPQ                  ' 480
-        seq.Duration = PlayerTPQ * 2
+        pat.DestinationChannel = 9
+        pat.ForceToChannel = True
+        pat.Length = PlayerTPQ                  ' 480
+        pat.Duration = PlayerTPQ * 2
 
-        PlayPattern(seq, False)
+        PlayPattern(pat, False)
 
         ' C  Major		C E G	 0 +4 +3    0,4,7
         ' C  Minor		C D# G	 0 +3 +4    0,3,7
 
+    End Sub
+
+    Private Sub BtnPatBuild2_Click(sender As Object, e As RoutedEventArgs) Handles BtnPatBuild2.Click
+
+        'Dim seq As Byte() = {60, 64, 67}
+
+        Dim chd As Chord
+        chd = CmbChordType.SelectedItem
+        Dim root As Byte = NudRootNote.Value
+
+        Dim seq() As Byte = GetChordNotes(root, chd)
+
+        If CbReverseArp.IsChecked = True Then
+            Array.Reverse(seq)
+        End If
+
+        Dim pat = PatternBuilder(seq, NoteDuration.Quarter)
+        pat.Length = PlayerTPQ                  ' 480
+
+        PlayPattern(pat, False)
+
+    End Sub
+
+    Private Sub BtnPlayChord_Click(sender As Object, e As RoutedEventArgs) Handles BtnPlayChord.Click
+
+        Dim chd As Chord
+        chd = CmbChordType.SelectedItem
+        Dim root As Byte = NudRootNote.Value
+
+        'Dim arr = GetChordNotes(root, Chord.Major)
+        Dim arr = GetChordNotes(root, chd)
+        Dim pat = ChordBuilder(arr, NoteDuration.Quarter)
+
+        PlayPattern(pat, False)
     End Sub
 
 
