@@ -54,7 +54,7 @@ Public Class Form1
         End Try
 
         If ret = True Then
-            Player.StopSequencePlayer()
+            Player.StopPatternPlayer()
             Dim evlic As EventListContainer
             evlic = CreateEventListContainer(mifir.TrackList, mifir.TPQ)
             EventLister1.SetEventListContainer(evlic)
@@ -91,7 +91,7 @@ Public Class Form1
 
 
         'If EventLister1.IsVisible Then
-        Dim time As Long = Player.SequencePlayerTime
+        Dim time As Long = Player.PatternPlayerTime
         lblSequencePlayerPosition.Text = TimeTo_MBT(time, PlayerTPQ)
         'If SequencePlayerBPM <> ssldSequencePlayerBPM.Value Then
         '    ssldSequencePlayerBPM.SetValueSilent(Math.Round(SequencePlayerBPM, 0))
@@ -100,15 +100,15 @@ Public Class Form1
     End Sub
 
     Private Sub btnStartSequencer_Click(sender As Object, e As EventArgs) Handles btnStartSequencer.Click
-        StartSequencePlayer()
+        StartPatternPlayer()
     End Sub
 
     Private Sub btnStopSequencer_Click(sender As Object, e As EventArgs) Handles btnStopSequencer.Click
-        StopSequencePlayer()
+        StopPatternPlayer()
     End Sub
 
     Private Sub btnRestartSequencer_Click(sender As Object, e As EventArgs) Handles btnRestartSequencer.Click
-        Set_SequencePlayerTime(0)
+        Set_PatternPlayerTime(0)
     End Sub
 
     Private Sub btnPlaySelected_Click(sender As Object, e As EventArgs) Handles btnPlaySelected.Click
